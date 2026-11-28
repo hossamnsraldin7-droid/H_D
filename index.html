@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <title>Dodo ✦</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#0d1024">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="For Dodo">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><div class="grain"></div>
+  <main class="scene">
+    <header class="brand"><b>✦</b>  A little something for Donyaty — I hope she likes it</header>
+
+    <section class="heart-stage">
+      <button class="heart-button" id="heartButton" aria-label="Open your surprise">
+        <svg viewBox="0 0 600 540" class="heart-svg" role="img" aria-label="Blue lavender heart engraved DODO">
+          <defs>
+            <path id="heartPath" d="M300 500 C250 455 45 310 45 170 C45 75 110 25 195 25 C245 25 285 55 300 105 C315 55 355 25 405 25 C490 25 555 75 555 170 C555 310 350 455 300 500Z"/>
+            <linearGradient id="heartGradient" x1="8%" y1="0%" x2="92%" y2="100%">
+              <stop offset="0%" stop-color="#d5c2ff"/><stop offset="36%" stop-color="#8c83ee"/>
+              <stop offset="72%" stop-color="#5868c9"/><stop offset="100%" stop-color="#303e83"/>
+            </linearGradient>
+            <mask id="engravingMask"><rect width="600" height="540" fill="white"/>
+              <text x="300" y="292" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="88" font-weight="900" letter-spacing="5" fill="black">DODO</text>
+            </mask>
+          </defs>
+          <use href="#heartPath" fill="url(#heartGradient)" mask="url(#engravingMask)"/>
+          <use href="#heartPath" class="heart-outline"/>
+          <path class="heart-glint" d="M126 115 C148 76 190 63 225 73"/>
+        </svg>
+      </button>
+      <p class="heart-caption">♥</p>
+      <span class="tap-hint"><i></i> TAP THE HEART</span>
+    </section>
+
+    <section class="letter-layer" id="letterLayer" aria-hidden="true">
+      <div class="backdrop" id="backdrop"></div>
+      <article class="envelope-card" id="envelopeCard">
+        <div class="envelope-flap" id="envelopeFlap" aria-hidden="true"></div>
+        <div class="envelope-top"><span id="stepLabel">H♥D</span><span id="stepCount">01 <i>/</i> 02</span></div>
+        <div class="wax-seal">♥</div>
+        <div class="card-content">
+          <div class="card-icon" id="cardIcon">✉</div>
+          <p class="overline" id="cardOverline"></p>
+          <h1 id="cardTitle">Donyaty</h1>
+          <p class="card-description" id="cardDescription">Special dates of our love.</p>
+          <form id="secretForm" class="secret-form">
+            <label class="sr-only" for="secretInput">Secret password</label>
+            <div class="input-wrap"><input id="secretInput" type="password" placeholder="secret word" autocomplete="off" required><span>H♥D</span></div>
+            <p class="error-message" id="errorMessage" role="alert"></p>
+            <button class="primary-button" type="submit"><span id="submitText">Open</span><b>↗</b></button>
+          </form>
+          <div class="message-content" id="messageContent" hidden>
+            <div class="ornament"><span>✦</span></div>
+            <div class="personal-message" id="personalMessage" aria-live="polite"></div>
+            <div class="signature" id="messageSignature"></div>
+            <button class="primary-button next-button" id="nextButton" type="button"><span>There is more</span><b>→</b></button>
+          </div>
+        </div>
+        <footer class="envelope-footer"><span>A little something for My Everything</span><b>♡</b></footer>
+      </article>
+    </section>
+
+    <section class="lyrics-layer" id="lyricsLayer" aria-hidden="true">
+      <article class="lyrics-card">
+        <div class="lyrics-top"><span>✦ &nbsp; Let’s sing along </span><b>H♥D</b></div>
+        <div class="lyrics-intro"><small></small><h2 id="lyricsHeading">And these words are for you<span>.</span></h2><p id="lyricsSubheading"></p></div>
+        <div class="lyrics-window" id="lyricsWindow"><div class="lyrics-list" id="lyricsList"></div><p class="lyrics-end" id="lyricsEnd" hidden>♡ &nbsp;</p></div>
+        <div class="lyrics-bottom"><span class="typing"><i></i><i></i><i></i></span><span id="lyricsProgress">A line at a time</span><button id="replayButton" hidden>again ↻</button></div>
+      </article>
+    </section>
+    <footer class="page-footer"> <b></b></footer>
+  </main>
+  <script>
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+            navigator.serviceWorker
+                .register("./service-worker.js")
+                .then((registration) => {
+                    console.log("PWA Service Worker registered:", registration.scope);
+                })
+                .catch((error) => {
+                    console.error("Service Worker registration failed:", error);
+                });
+        });
+    }
+</script>
+</body>
+</html>
